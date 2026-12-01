@@ -9,7 +9,7 @@ const seguro = (p: Promise<void>) => p.catch(() => undefined);
 /** Toque leve — trocar de aba, selecionar um ponto. */
 export const vibrarSelecao = () => seguro(Haptics.selectionAsync());
 
-/** Conquista: coletou o cristal, venceu o desafio. */
+/** Conquista: coletou o anel, venceu o desafio. */
 export const vibrarSucesso = () => seguro(Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
 
 /** Algo deu errado: fora do raio, GPS falso, sem rede. */

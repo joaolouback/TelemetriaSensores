@@ -52,7 +52,7 @@ export function DetalheLocal({ ponto, coletado, onFechar, onVerNoMapa }: Props) 
                 color={coletado ? cores.successText : cores.textSecondary}
               />
               <Text style={[styles.seloTexto, coletado && { color: cores.successText }]}>
-                {coletado ? 'Já coletado' : 'Cristal disponível'}
+                {coletado ? 'Já coletado' : 'Anel disponível'}
               </Text>
             </View>
             <View style={styles.selo}>
@@ -77,7 +77,7 @@ export function DetalheLocal({ ponto, coletado, onFechar, onVerNoMapa }: Props) 
                   <Ionicons name="lock-closed-outline" size={16} color={cores.textMuted} />
                   <Text style={styles.blocoTitulo}>Curiosidade bloqueada</Text>
                 </View>
-                <Text style={styles.blocoTexto}>Colete o cristal deste local para desbloquear.</Text>
+                <Text style={styles.blocoTexto}>Colete o anel deste local para desbloquear.</Text>
               </View>
             ))}
 
@@ -85,7 +85,7 @@ export function DetalheLocal({ ponto, coletado, onFechar, onVerNoMapa }: Props) 
             <Text style={styles.blocoTitulo}>Como coletar</Text>
             <Text style={styles.blocoTexto}>
               Chegue a até {ponto.raioGeofence} m do local, abra a câmera de realidade aumentada no mapa e toque no
-              cristal.
+              anel.
             </Text>
           </View>
 

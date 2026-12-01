@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "UVV Go",
+    "name": "ConectAí",
     "slug": "uvv-go",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -37,13 +37,13 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "O UVV Go usa sua localização para mostrar sua posição no mapa do campus e liberar a coleta dos cristais nos pontos."
+          "locationWhenInUsePermission": "O ConectAí usa sua localização para mostrar sua posição no mapa e liberar a coleta dos anéis nos pontos."
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "O UVV Go acessa suas fotos para você escolher a foto do seu perfil.",
+          "photosPermission": "O ConectAí acessa suas fotos para você escolher a foto do seu perfil.",
           "microphonePermission": false
         }
       ],

@@ -150,7 +150,7 @@ function Aguardando(props: { desafio: Desafio; ajusteRelogio: number; ocupado: b
 
   const compartilhar = () =>
     Share.share({
-      message: `Te desafio no UVV Go! Abra o app, toque em "Tenho um código" e digite: ${desafio.codigo}`,
+      message: `Te desafio no ConectAí! Abra o app, toque em "Tenho um código" e digite: ${desafio.codigo}`,
     }).catch(() => undefined);
 
   return (

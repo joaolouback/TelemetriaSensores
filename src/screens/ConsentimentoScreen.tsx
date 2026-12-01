@@ -54,7 +54,7 @@ export function ConsentimentoScreen() {
             Sua privacidade
           </Text>
           <Text style={styles.heroTexto}>
-            O UVV Go faz parte de um Trabalho de Conclusão de Curso. Com a sua permissão, o app
+            O ConectAí faz parte de um Trabalho de Conclusão de Curso. Com a sua permissão, o app
             registra dados dos sensores para avaliar o desempenho do jogo no campus.
           </Text>
         </View>

@@ -26,7 +26,7 @@ const PASSOS: { icone: keyof typeof Ionicons.glyphMap; titulo: string; texto: st
   {
     icone: 'diamond-outline',
     titulo: 'Colete os 3 cristais',
-    texto: 'Os locais do desafio ficam em laranja no mapa. Vá até eles e colete o cristal em realidade aumentada.',
+    texto: 'Os locais do desafio ficam em laranja no mapa. Vá até eles e colete o anel em realidade aumentada.',
   },
   {
     icone: 'trophy-outline',

@@ -478,7 +478,7 @@ function Rodape(props: {
           <ActivityIndicator color={cores.discoverBlue} />
           <Text style={styles.cartaoTexto}>
             {props.rastreando
-              ? 'Aponte a câmera para o chão. Quando uma área azul aparecer, toque nela para colocar o cristal.'
+              ? 'Aponte a câmera para o chão. Quando uma área azul aparecer, toque nela para colocar o anel.'
               : 'Movimente o celular devagar para o ARCore reconhecer o ambiente...'}
           </Text>
           {props.demorando && (
@@ -498,13 +498,13 @@ function Rodape(props: {
       return (
         <View style={[styles.cartao, styles.cartaoDestaque]}>
           <Text style={styles.cartaoTitulo}>
-            {props.modelo === 'carregando' ? 'Carregando o cristal...' : 'Toque no cristal para coletar!'}
+            {props.modelo === 'carregando' ? 'Carregando o anel...' : 'Toque no anel para coletar!'}
           </Text>
           <Text style={styles.cartaoTexto}>
             {props.valor}
             {props.flutuante ? ' Olhe ao redor: ele está flutuando à sua frente.' : ''}
             {props.modelo === 'erro'
-              ? ' Não consegui baixar o modelo 3D da API, então mostro um cristal simples.'
+              ? ' Não consegui baixar o modelo 3D da API, então mostro uma versão simples.'
               : ''}
           </Text>
         </View>

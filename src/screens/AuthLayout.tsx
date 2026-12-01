@@ -14,6 +14,7 @@ import {
   Platform,
   TouchableOpacity,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTelemetria } from '../contexts/TelemetriaContext';
@@ -52,10 +53,13 @@ export function AuthLayout({ titulo, subtitulo, children, erro, botao, rodape }:
         showsVerticalScrollIndicator={false}
       >
         <View style={[styles.hero, { paddingTop: insets.top + 40 }]}>
-          <View style={styles.logo}>
-            <Ionicons name="location" size={30} color={cores.xpGold} />
-          </View>
-          <Text style={styles.marca}>UVV Go</Text>
+          {/* Logo do ConectAí: os dois anéis entrelaçados (gerado por scripts/gerar-logo.py). */}
+          <Image
+            source={require('../../assets/android-icon-foreground.png')}
+            style={styles.logo}
+            accessibilityLabel="Logo do ConectAí"
+          />
+          <Text style={styles.marca}>ConectAí</Text>
           <Text style={styles.slogan}>Explore o campus, desbloqueie conquistas</Text>
         </View>
 
@@ -125,13 +129,9 @@ const criarEstilos = (cores: Tema) => StyleSheet.create({
     borderBottomRightRadius: 32,
   },
   logo: {
-    width: 60,
-    height: 60,
-    borderRadius: 18,
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 12,
+    width: 104,
+    height: 104,
+    marginBottom: 2,
   },
   marca: {
     color: '#FFFFFF',

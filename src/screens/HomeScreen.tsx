@@ -202,14 +202,14 @@ export function HomeScreen() {
               >
                 <View style={[styles.missaoIcone, concluida && styles.missaoIconeConcluida]}>
                   <Ionicons
-                    name={concluida ? 'checkmark-circle' : 'diamond'}
+                    name={concluida ? 'checkmark-circle' : 'radio-button-off'}
                     size={22}
                     color={concluida ? cores.success : cores.xpGold}
                   />
                 </View>
                 <View style={styles.missaoTextos}>
                   <Text style={[styles.missaoTitulo, concluida && styles.missaoTituloConcluida]}>
-                    Colete o cristal: {ponto.nome}
+                    Colete o anel: {ponto.nome}
                   </Text>
                   <Text style={styles.missaoDescricao} numberOfLines={1}>
                     {ponto.descricao ?? 'Vá até o ponto e abra a câmera AR no mapa.'}
@@ -280,7 +280,7 @@ export function HomeScreen() {
                 accessibilityLabel={`${ponto.nome}. Toque para ver os detalhes`}
               >
                 <View style={styles.descubraTopo}>
-                  <Ionicons name={feito ? 'checkmark-circle' : 'diamond-outline'} size={22} color="#FFFFFF" />
+                  <Ionicons name={feito ? 'checkmark-circle' : 'radio-button-off'} size={22} color="#FFFFFF" />
                   <Text style={styles.descubraChip}>{feito ? 'Coletado' : `${ponto.pontosRecompensa} pts`}</Text>
                 </View>
                 <View>

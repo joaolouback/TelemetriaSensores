@@ -1,5 +1,5 @@
 /**
- * Card do local, exibido depois de coletar o cristal em AR.
+ * Card do local, exibido depois de coletar o anel em AR.
  *
  * Transforma a coleta num pequeno tour pelo campus: mostra a foto, a descrição
  * e a curiosidade do ponto (cadastradas no seed da API), além dos pontos
