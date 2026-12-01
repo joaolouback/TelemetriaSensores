@@ -55,6 +55,8 @@ export interface Usuario {
   nome: string;
   email: string;
   pontuacaoTotal: number;
+  /** Foto de perfil, relativa ao servidor (ex.: `/avatares/3-1730000000000.jpg`). */
+  fotoUrl?: string | null;
   dataCadastro: string;
 }
 
@@ -101,6 +103,49 @@ export interface Conquista {
   descricao: string | null;
   iconeUrl: string | null;
   pontosNecessarios: number;
+}
+
+/** Conquista com o estado do usuário logado (`GET /api/conquistas`). */
+export interface ConquistaDoUsuario extends Conquista {
+  desbloqueada: boolean;
+  dataDesbloqueio: string | null;
+}
+
+export interface JogadorRanking {
+  posicao: number;
+  id: number;
+  /** Primeiro nome e inicial do sobrenome (ex.: "João L."). */
+  nome: string;
+  pontuacaoTotal: number;
+  fotoUrl: string | null;
+  /** Moldura da foto comprada na loja. */
+  moldura?: MolduraVisual | null;
+  /** Título comprado na loja. */
+  titulo?: string | null;
+}
+
+/** Resposta de `GET /api/ranking`. */
+export interface Ranking {
+  total: number;
+  jogadores: JogadorRanking[];
+  /** O usuário logado, mesmo fora da lista. */
+  eu: JogadorRanking;
+}
+
+/** Perfil público de um jogador (`GET /api/jogadores/:id`), aberto a partir do ranking. */
+export interface PerfilJogador {
+  id: number;
+  nome: string;
+  fotoUrl: string | null;
+  moldura?: MolduraVisual | null;
+  titulo?: string | null;
+  pontuacaoTotal: number;
+  posicao: number;
+  membroDesde: string;
+  locaisColetados: number;
+  desafios: PlacarDesafios;
+  conquistas: ConquistaDoUsuario[];
+  ehVoce: boolean;
 }
 
 /** Resposta do check-in (`POST /api/interacoes`) quando o objeto é coletado. */
@@ -188,4 +233,41 @@ export interface PontoComDistancia extends PontoDeInteresse {
 export interface PontoTrajeto {
   latitude: number;
   longitude: number;
+}
+
+// ─── Loja de itens (`/api/loja`) ─────────────────────────────────────
+
+export type CategoriaItem = 'MOLDURA' | 'TEMA' | 'TITULO' | 'RASTRO';
+
+/** Como o item é desenhado (vem da API). */
+export interface VisualItem {
+  /** Moldura: cores do anel (uma = sólida; várias = segmentos). Rastro: cor da linha. Tema: amostra. */
+  cores?: string[];
+  brilho?: boolean;
+  /** Título: o texto exibido. */
+  texto?: string;
+}
+
+export interface MolduraVisual extends VisualItem {
+  codigo: string;
+}
+
+export interface ItemLoja {
+  codigo: string;
+  categoria: CategoriaItem;
+  nome: string;
+  descricao: string;
+  preco: number;
+  visual: VisualItem;
+  possui: boolean;
+  equipado: boolean;
+}
+
+export interface EstadoLoja {
+  /** Pontos disponíveis para gastar (o ranking continua usando a pontuação total). */
+  saldo: number;
+  pontuacaoTotal: number;
+  pontosGastos: number;
+  equipados: Record<CategoriaItem, string | null>;
+  itens: ItemLoja[];
 }
